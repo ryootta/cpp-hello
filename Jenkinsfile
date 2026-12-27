@@ -1,0 +1,14 @@
+pipeline {
+    agent any
+    stages {
+        stage('構成'){
+            steps {sh 'cmake -S . -B build'}   
+        }
+        stage('ビルド') {
+            steps { sh 'cmake --build build' }
+        }
+        stage('テスト') {
+            steps { sh 'ctest --test-dir build --output-on-failure'}
+        }
+    }
+}
