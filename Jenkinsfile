@@ -8,7 +8,7 @@ pipeline {
             steps { sh 'cmake --build build' }
         }
         stage('テスト') {
-            steps { sh 'ctest --test-dir build --output-on-failure --output-juint results.xml'}
+            steps { sh 'ctest --test-dir build --output-on-failure --output-junit results.xml'}
         }
     }
     post {
