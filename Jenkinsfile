@@ -8,7 +8,15 @@ pipeline {
             steps { sh 'cmake --build build' }
         }
         stage('テスト') {
-            steps { sh 'ctest --test-dir build --output-on-failure'}
+            steps { sh 'ctest --test-dir build --output-on-failure --output-juint results.xml'}
+        }
+    }
+    post {
+        always {
+            juint 'build/results.xml'
+        }
+        success {
+            archiveArtifacts 'build/app'
         }
     }
 }

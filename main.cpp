@@ -1,5 +1,6 @@
 #include <iostream>
-// auto bulid 
+#include "greet.h"
+
 int main() {
-    std::cout << "Hello Make" << std::endl;
+    std::cout << greet() << std::endl;
 }
