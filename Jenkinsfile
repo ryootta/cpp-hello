@@ -13,7 +13,7 @@ pipeline {
     }
     post {
         always {
-            juint 'build/results.xml'
+            junit 'build/results.xml'
         }
         success {
             archiveArtifacts 'build/app'
