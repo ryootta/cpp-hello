@@ -9,5 +9,5 @@ add_executable(uint_test test_greet.cpp greet.cpp)
 target_link_libraries(uint_test PRIVATE GTest::gtest_main)
 
 enable_testing()
-add_test(GoogleTest)
-set_tests_properties(uint_test)
+include(GoogleTest)
+gtest_discover_tests(uint_test)
