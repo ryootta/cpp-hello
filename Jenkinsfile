@@ -1,5 +1,5 @@
 pipeline {
-    agent any
+    agent {label 'cpp'}
     stages {
         stage('構成'){
             steps {sh 'cmake -S . -B build'}   
